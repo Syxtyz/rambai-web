@@ -6,7 +6,7 @@ import { useLanguage } from "@/components/language-provider";
 const releases = [
   {
     version: "1.0.6",
-    date: undefined,
+    date: "December 29, 2026",
     title: "whatsNewV106Title",
     copy: "whatsNewV106Copy",
     updates: false,
