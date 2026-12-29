@@ -5,13 +5,22 @@ import { useLanguage } from "@/components/language-provider";
 
 const releases = [
   {
+    version: "1.0.6",
+    date: undefined,
+    title: "whatsNewV106Title",
+    copy: "whatsNewV106Copy",
+    updates: false,
+    items: ["whatsNewV106ItemOne", "whatsNewV106ItemThree", "whatsNewV106ItemFour"],
+    latest: true,
+  },
+  {
     version: "1.0.5",
     date: "November 09, 2026",
     title: "whatsNewV105Title",
     copy: "whatsNewV105Copy",
     updates: false,
     items: [],
-    latest: true,
+    latest: false,
   },
   {
     version: "1.0.4",
@@ -75,7 +84,7 @@ export default function WhatsNewContent() {
                   <div className="flex items-start justify-between gap-4 max-[620px]:flex-col max-[620px]:gap-2">
                     <div>
                       <span className={`text-[0.7rem] font-extrabold tracking-[0.14em] uppercase ${release.latest ? "text-white/70" : "text-[#b51f28]"}`}>Version {release.version}</span>
-                      <p className={`mt-1 text-[0.78rem] font-medium ${release.latest ? "text-white/70" : "text-[#927c79]"}`}>{release.date}</p>
+                      {release.date && <p className={`mt-1 text-[0.78rem] font-medium ${release.latest ? "text-white/70" : "text-[#927c79]"}`}>{release.date}</p>}
                       <h3 className={`mt-2 text-[1.3rem] leading-tight font-extrabold tracking-[-0.03em] ${release.latest ? "text-white" : "text-[#3d1f20]"}`}>{t(release.title)}</h3>
                     </div>
                     {release.latest && <span className="rounded-full bg-white/15 px-3 py-1.5 text-[0.7rem] font-bold text-white">{t("whatsNewCurrent")}</span>}
